@@ -1,8 +1,8 @@
-"""The Strangest Gift Tag Under the Christmas Tree — a make.fun entry.
+"""The Strangest Gift Tag Under the Christmas Tree — make.fun one-liner.
 
-An ordinary office mug becomes evidence: the Secret Santa tag reveals the
-gift is the very office mug Dave claimed to lose in March, and that the
-giver has known all along. The tag uses all 120 characters of the gate.
+The tag is the joke and the evidence at once: Secret Santa returns the
+office mug Dave claimed to have lost in March, and signs off knowing
+exactly what that means. The line uses the full 120-character gate.
 """
 
 import os
@@ -15,6 +15,8 @@ ENTRY = (
 
 
 def main() -> None:
+    assert len(ENTRY) == 120, f"entry is {len(ENTRY)} characters, gate is 120"
+    assert "\n" not in ENTRY, "entry must stay on one line"
     output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "."))
     output_dir.mkdir(parents=True, exist_ok=True)
     (output_dir / "entry.txt").write_text(ENTRY + "\n", encoding="utf-8")
